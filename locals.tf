@@ -4,6 +4,7 @@
 ## module or an existing identity looked up by name.
 ##-----------------------------------------------------------------------------
 locals {
+  name            = var.custom_name != null ? var.custom_name : module.labels.id
   create_identity = var.enable && var.create_identity
   use_existing    = var.enable && var.create_identity == false && var.existing_identity != null
 

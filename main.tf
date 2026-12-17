@@ -19,7 +19,7 @@ module "labels" {
 ##-----------------------------------------------------------------------------
 resource "azurerm_user_assigned_identity" "identity" {
   for_each            = local.identity_instances
-  name                = format("%s-id", module.labels.id)
+  name                = var.resource_position_prefix ? format("id-%s", local.name) : format("%s-id", local.name)
   resource_group_name = var.resource_group_name
   location            = var.location
   isolation_scope     = var.isolation_scope
@@ -53,7 +53,7 @@ data "azurerm_user_assigned_identity" "existing" {
 ##-----------------------------------------------------------------------------
 resource "azurerm_federated_identity_credential" "federated" {
   for_each                  = local.identity_resolved ? var.federated_identity_credentials : {}
-  name                      = each.value.name != null ? each.value.name : format("%s-%s", module.labels.id, each.key)
+  name                      = each.value.name != null ? each.value.name : format("%s-%s", local.name, each.key)
   user_assigned_identity_id = local.identity_id
   audience                  = each.value.audience
   issuer                    = each.value.issuer
@@ -66,7 +66,7 @@ resource "azurerm_federated_identity_credential" "federated" {
 ##-----------------------------------------------------------------------------
 resource "azurerm_role_definition" "role" {
   for_each           = var.enable ? var.role_definitions : {}
-  name               = each.value.name != null ? each.value.name : format("%s-%s", module.labels.id, each.key)
+  name               = each.value.name != null ? each.value.name : format("%s-%s", local.name, each.key)
   role_definition_id = each.value.role_definition_id
   scope              = each.value.scope
   description        = each.value.description

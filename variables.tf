@@ -49,6 +49,12 @@ variable "extra_tags" {
   description = "Variable to pass extra tags."
 }
 
+variable "resource_position_prefix" {
+  type        = bool
+  default     = true
+  description = "If true, the resource type keyword is prepended (\"id-core-dev\"); if false, appended (\"core-dev-id\")."
+}
+
 ##-----------------------------------------------------------------------------
 ## Managed Identity
 ##-----------------------------------------------------------------------------
