@@ -1,16 +1,13 @@
 ##-----------------------------------------------------------------------------
 ## Versions
 ##-----------------------------------------------------------------------------
-# Terraform version
 terraform {
   required_version = ">= 1.6.6"
-}
 
-terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = ">=3.116.0"
+      version = ">= 4.65.0" # isolation_scope + federated user_assigned_identity_id need >= 4.65
     }
   }
 }

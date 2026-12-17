@@ -1,16 +1,14 @@
-##-----------------------------------------------------------------------------
-## Versions
-##-----------------------------------------------------------------------------
-# Terraform version
 terraform {
   required_version = ">= 1.6.6"
-}
-
-terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = ">=3.116.0"
+      version = ">= 4.65.0"
     }
   }
+}
+
+provider "azurerm" {
+  features {}
+  # subscription_id = "00000000-0000-0000-0000-000000000000"
 }
