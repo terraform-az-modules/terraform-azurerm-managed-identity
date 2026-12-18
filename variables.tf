@@ -33,7 +33,7 @@ variable "managedby" {
 
 variable "repository" {
   type        = string
-  default     = "https://github.com/terraform-az-modules/terraform-azure-managed-identity"
+  default     = "https://github.com/terraform-az-modules/terraform-azurerm-managed-identity"
   description = "Terraform current module repo"
 }
 
@@ -70,6 +70,7 @@ variable "create_identity" {
   description = "Create a new user assigned identity. Set to false and pass 'existing_identity' to attach federated credentials and role assignments to an existing identity."
 }
 
+# Required when create_identity = false
 variable "existing_identity" {
   type = object({
     name                = string
@@ -205,7 +206,7 @@ variable "resource_lock_enabled" {
 variable "lock_level" {
   type        = string
   default     = "CanNotDelete"
-  description = "Lock level: `CanNotDelete` or `ReadOnly`."
+  description = "Lock level: `CanNotDelete` or `ReadOnly`. ReadOnly also freezes federated credentials — remove the lock before changing them."
 
   validation {
     condition     = contains(["CanNotDelete", "ReadOnly"], var.lock_level)

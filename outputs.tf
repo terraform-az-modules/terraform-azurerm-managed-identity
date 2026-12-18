@@ -14,6 +14,11 @@ output "name" {
 output "principal_id" {
   description = "Object (principal) ID of the identity's service principal. Use this for RBAC."
   value       = local.principal_id
+
+  precondition {
+    condition     = !var.enable || var.create_identity || var.existing_identity != null
+    error_message = "create_identity is false but existing_identity is not set: pass existing_identity { name, resource_group_name } or set create_identity = true."
+  }
 }
 
 output "client_id" {

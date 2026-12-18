@@ -1,49 +1,60 @@
----
-#
-# This is the canonical configuration for the `README.md`
-# Run `make readme` to rebuild the `README.md`
-#
+name: Terraform Azure Managed Identity
 
-# Name of this project
-name : Terraform Azure Module Template
+intro: |-
+  With our comprehensive DevOps toolkit - streamline operations, automate workflows, enhance collaboration and deploy with confidence.
 
-# License of this project
+badges_text: "Latest Release | tfsec | License | Changelog"
+
+about: |-
+  Terraform module to create and manage a user-assigned managed identity on Azure, with federated identity credentials, custom role definitions and role assignments.
+
 license: "APACHE"
 
-# Canonical GitHub repo
-github_repo: terraform-az-modules/terraform-module-template
+github_repo: terraform-az-modules/terraform-azurerm-managed-identity
 
-# Badges to display
 badges:
   - name: "Terraform"
-    image: "https://img.shields.io/badge/Terraform-v0.13-green"
+    image: "https://img.shields.io/badge/Terraform-v1.6.6-green"
     url: "https://www.terraform.io"
   - name: "Licence"
     image: "https://img.shields.io/badge/License-APACHE-blue.svg"
     url: "LICENSE.md"
-  - name: "Changelog"
-    image: "https://img.shields.io/badge/Changelog-blue"
-    url: "CHANGELOG.md"
 
-# Prerequesties to display
-prerequesties:
+prerequisites:
   - name: Terraform
     url: https://learn.hashicorp.com/terraform/getting-started/install.html
     version: ">= 1.6.6"
 
 providers:
-  - name: azure
-    url: https://azure.microsoft.com/
-    version: ">= 3.116.0"
+  - name: azurerm
+    url: https://registry.terraform.io/providers/hashicorp/azurerm/latest
+    version: ">= 4.65.0"
 
-#  description of this project
 description: |-
-  Terraform Azure Module Template to create new modules using this as baseline
+  Creates one user-assigned managed identity (or uses an existing one) and attaches federated identity credentials (AKS workload identity, GitHub Actions, Azure DevOps), custom role definitions and role assignments. Optional management lock.
+  Note: a ReadOnly lock also freezes the identity's federated credentials; remove the lock before changing them.
 
-# How to use this project
-# How to use this project
 usage: |-
-  Here are some examples of how you can use this module in your inventory structure:
+  ### Example
   ```hcl
-    locals {}
-    ```
+  module "managed_identity" {
+    source              = "terraform-az-modules/managed-identity/azurerm"
+    name                = "app"
+    environment         = "dev"
+    location            = "canadacentral"
+    resource_group_name = "rg-app-dev"
+
+    federated_identity_credentials = {
+      aks = {
+        issuer  = "<aks oidc_issuer_url>"
+        subject = "system:serviceaccount:<namespace>:<serviceaccount>"
+      }
+    }
+
+    role_assignments = {
+      rg-reader = {
+        scope                = "<resource group id>"
+        role_definition_name = "Reader"
+      }
+    }
+  }
